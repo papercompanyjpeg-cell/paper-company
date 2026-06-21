@@ -19,14 +19,11 @@ export default function Header() {
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
         <Link href="/" className="shrink-0">
           <div className="flex items-center">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/logo.png"
               alt="Paper Company"
-              width={160}
-              height={40}
-              className="h-8 w-auto"
-              onError={() => {}}
-              priority
+              className="h-auto w-48"
             />
           </div>
         </Link>
