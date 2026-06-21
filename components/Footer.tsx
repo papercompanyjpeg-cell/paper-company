@@ -23,6 +23,7 @@ export default function Footer() {
             <div className="space-y-2">
               {[
                 { href: "/shop", label: "Shop the Drop" },
+              { href: "/film", label: "Film" },
                 { href: "/archive", label: "Bankruptcy Archive" },
                 { href: "/about", label: "About" },
                 { href: "/faq", label: "FAQ" },

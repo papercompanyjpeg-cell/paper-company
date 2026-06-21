@@ -6,6 +6,7 @@ import { useCart } from "./CartContext";
 
 const nav = [
   { href: "/shop", label: "Shop" },
+  { href: "/film", label: "Film" },
   { href: "/looks", label: "Looks" },
   { href: "/archive", label: "Archive" },
   { href: "/about", label: "About" },
