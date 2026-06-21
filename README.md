@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Paper Company™
+
+> This Company Does Not Exist.
+
+A fictional company-themed apparel EC site. Built with Next.js, TypeScript, and Tailwind CSS.
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding Products
 
-## Learn More
+Edit `/data/products.ts`. Copy an existing product object and update:
 
-To learn more about Next.js, take a look at the following resources:
+- `id` — unique string
+- `slug` — URL-safe identifier (used in `/product/[slug]`)
+- `name` / `description` / `jpDescription`
+- `price` — in JPY (integer)
+- `status` — see status options below
+- `sizes` — array of strings
+- `dropId` — which Drop this belongs to
+- `companyName` — which fictional company issued it
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Product status options:**
+- `"now-hiring"` — teaser / pre-launch
+- `"in-operation"` — available for purchase
+- `"filing-bankruptcy"` — last chance
+- `"bankrupt"` — no longer available
+- `"sold-out"` — sold out
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Adding Fictional Companies (Drops)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Edit `/data/companies.ts`. Add to the `companies` array (active) or `archivedCompanies` (past).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Company status options:**
+- `"preparing"` — pre-launch
+- `"now-hiring"` — recruiting / teaser
+- `"in-operation"` — currently selling
+- `"filing-bankruptcy"` — final drop phase
+- `"bankrupt"` — archived / closed
+- `"archived"` — long-term archive
+
+---
+
+## Shopify Integration
+
+When ready to connect Shopify:
+
+1. **Product variant IDs** — add `shopifyVariantId` to each product in `/data/products.ts` (field already exists, currently `null`)
+
+2. **Add to Cart** — replace the `addToCart` logic in `/lib/cart.ts` with Shopify Storefront API calls
+
+3. **Checkout** — replace the `onClick` placeholder in `/app/cart/page.tsx` and `/components/CartDrawer.tsx` (marked with `// TODO: Replace with Shopify Checkout URL`) with Shopify checkout URL creation via the Storefront API
+
+4. **Storefront API client** — create `/lib/shopify.ts`:
+   ```ts
+   // Add NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN and NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN to .env.local
+   ```
+
+---
+
+## Replacing the Logo
+
+Place your logo at `/public/logo.png`.
+
+- Recommended: black serif text on transparent background
+- Display size: height ~32px, auto width
+- Used in `components/Header.tsx`
+
+---
+
+## Environment Variables
+
+Create `.env.local` for future integrations:
+
+```
+# Shopify (add when ready)
+NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN=your-token
+```
+
+---
+
+## Project Structure
+
+```
+/app              Pages (App Router)
+/components       Reusable UI components
+/data             Product, company, and copy data
+/lib              Cart logic, price formatting
+/public           Static assets (logo, images)
+```
+
+---
+
+## Disclaimer
+
+All "bankruptcy" and "company dissolution" language on this site is fictional brand concept content. No real legal bankruptcy proceedings are involved.
+
+本サイト上の「倒産」表現は、Paper Companyのコンセプト演出です。実在する法人の破産・倒産手続きではありません。
